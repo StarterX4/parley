@@ -151,10 +151,7 @@ pub const SCRIPT_SAMPLES: &[(Script, &str)] = &[
     (Script(*b"Hani"), "今"),
     (Script(*b"Hano"), "ᜠᜡᜢᜣᜤᜥᜦᜧᜨᜩᜪᜫᜬᜭᜮᜯ"),
     (Script(*b"Hatr"), "𐣠𐣡𐣢𐣣𐣤𐣥𐣦𐣧𐣨𐣩𐣪𐣫𐣬𐣭𐣮𐣯"),
-    (
-        Script(*b"Hebr"),
-        "\u{591}\u{592}\u{593}\u{594}\u{595}\u{596}\u{597}\u{598}\u{599}\u{59a}\u{59b}\u{59c}\u{59d}\u{59e}\u{59f}\u{5a0}",
-    ),
+    (Script(*b"Hebr"), "אבגדהוזחטיךכלםמןנסעףפץצק"),
     (Script(*b"Hira"), "ぁあぃいぅうぇえぉおかがきぎくぐ"),
     (Script(*b"Hluw"), "𔐀𔐁𔐂𔐃𔐄𔐅𔐆𔐇𔐈𔐉𔐊𔐋𔐌𔐍𔐎𔐏"),
     (Script(*b"Hmng"), "𖬀𖬁𖬂𖬃𖬄𖬅𖬆𖬇𖬈𖬉𖬊𖬋𖬌𖬍𖬎𖬏"),
@@ -277,4 +274,7 @@ pub const SCRIPT_SAMPLES: &[(Script, &str)] = &[
         Script(*b"Zanb"),
         "𑨀\u{11a01}\u{11a02}\u{11a03}\u{11a04}\u{11a05}\u{11a06}\u{11a07}\u{11a08}\u{11a09}\u{11a0a}𑨋𑨌𑨍𑨎𑨏",
     ),
+    (Script(*b"Zinh"), "\u{0301}\u{0302}\u{0303}\u{0304}"),
+    (Script(*b"Zyyy"), "AaBb0123"),
+    (Script(*b"Zzzz"), "\u{FFFD}"),
 ];

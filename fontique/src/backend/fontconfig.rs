@@ -393,23 +393,61 @@ impl Drop for Config {
 #[derive(Default)]
 struct ScriptCharSetMap(HashMap<Script, Option<CharSet>>);
 
+const MAX_SAMPLE_CHARS: usize = 8;
+const COMMON_SCRIPT_TAG: [u8; 4] = *b"Zyyy";
+const INHERITED_SCRIPT_TAG: [u8; 4] = *b"Zinh";
+
 impl ScriptCharSetMap {
     fn charset_for_script(&mut self, script: Script) -> Option<&CharSet> {
         match self.0.entry(script) {
             Entry::Occupied(e) => e.into_mut().as_ref(),
             Entry::Vacant(e) => {
-                let Some(sample) = script.sample() else {
-                    return e.insert(None).as_ref();
-                };
-
-                let mut charset = CharSet::new()?;
-                for c in sample.chars() {
-                    charset.add(c);
-                }
-                e.insert(Some(charset)).as_ref()
+                let charset = script
+                    .sample()
+                    .and_then(|sample| charset_from_sample(script, sample));
+                e.insert(charset).as_ref()
             }
         }
     }
+}
+
+fn charset_from_sample(script: Script, sample: &str) -> Option<CharSet> {
+    let mut charset = CharSet::new()?;
+    let mut added = 0;
+
+    for ch in sample
+        .chars()
+        .filter(|c| is_representative_char(script, *c))
+        .take(MAX_SAMPLE_CHARS)
+    {
+        if charset.add(ch) {
+            added += 1;
+        }
+    }
+
+    if added == 0 {
+        for ch in sample
+            .chars()
+            .filter(|c| !c.is_control())
+            .take(MAX_SAMPLE_CHARS)
+        {
+            if charset.add(ch) {
+                added += 1;
+            }
+        }
+    }
+
+    (added > 0).then_some(charset)
+}
+
+fn is_representative_char(script: Script, ch: char) -> bool {
+    if script.0 == COMMON_SCRIPT_TAG {
+        return ch.is_ascii_alphanumeric();
+    }
+    if script.0 == INHERITED_SCRIPT_TAG {
+        return !ch.is_control();
+    }
+    ch.is_alphabetic() || ch.is_numeric()
 }
 
 /// Raw access to the collection of local system fonts.
